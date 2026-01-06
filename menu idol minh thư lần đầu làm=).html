@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>NARUTO SHIPPUDEN CONFIG</title>
+<style>
+body{
+    margin:0;
+    background:#0b0b0f;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#fff;
+}
+
+/* POPUP KEY */
+#keyBox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+.key-panel{
+    width:320px;
+    background:#111;
+    border:2px solid #ff2a2a;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 0 25px #ff2a2a;
+    text-align:center;
+}
+.key-panel h2{
+    color:#ff3c3c;
+    margin-bottom:10px;
+}
+.key-panel p{
+    font-size:13px;
+    color:#aaa;
+}
+.key-panel input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+}
+.key-panel button{
+    width:100%;
+    margin-top:10px;
+    padding:10px;
+    background:#ff2a2a;
+    border:none;
+    color:#fff;
+    font-weight:bold;
+    border-radius:8px;
+}
+
+/* MENU */
+.menu{
+    width:360px;
+    margin:30px auto;
+    background:#111;
+    border:2px solid #00ffb3;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 0 20px #00ffb3;
+    display:none;
+}
+.menu h1{
+    text-align:center;
+    color:#ff3c3c;
+    margin:5px 0;
+}
+.sub{
+    text-align:center;
+    font-size:12px;
+    color:#aaa;
+}
+.section{
+    margin-top:15px;
+    border:1px solid #333;
+    padding:10px;
+    border-radius:10px;
+}
+.section h3{
+    font-size:14px;
+    color:#00ffb3;
+}
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    margin:6px 0;
+}
+.timer{
+    color:#00ffb3;
+    font-weight:bold;
+    font-size:13px;
+    margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP NHẬP KEY -->
+<div id="keyBox">
+    <div class="key-panel">
+        <h2>NHẬP KEY</h2>
+        <p>Lấy key ib toptop:<br><b>chilaminhthu</b></p>
+        <input id="keyInput" placeholder="Nhập key tại đây...">
+        <button onclick="checkKey()">XÁC NHẬN</button>
+        <p id="keyStatus"></p>
+    </div>
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+    <h1>NARUTO SHIPPUDEN</h1>
+    <div class="sub">SYSTEM ONLINE | CONFIG MENU</div>
+
+    <div class="section">
+        <h3>TRẠNG THÁI KEY</h3>
+        <div id="keyType"></div>
+        <div class="timer" id="timer"></div>
+    </div>
+
+    <div class="section">
+        <h3>OPTIMAL FUNCTION</h3>
+        <div class="toggle">FPS BOOSTER <input type="checkbox"></div>
+        <div class="toggle">AIMLOCK <input type="checkbox"></div>
+        <div class="toggle">HEADLOCK <input type="checkbox"></div>
+        <div class="toggle">MAGIC BULLET <input type="checkbox"></div>
+        <div class="toggle">RECOIL REDUCER <input type="checkbox"></div>
+    </div>
+</div>
+
+<script>
+let timeLeft;
+let timerInterval;
+
+function checkKey(){
+    const key = document.getElementById("keyInput").value;
+    const status = document.getElementById("keyStatus");
+
+    if(key === "free"){
+        status.innerHTML = "KEY 1 GIỜ - HỢP LỆ";
+        openMenu("KEY FREE 1 GIỜ",3600);
+    }
+    else if(key === "MINHTHUAPPCONFIG1099110-DEVTRUGHIEU"){
+        status.innerHTML = "KEY VĨNH VIỄN";
+        openMenu("KEY VĨNH VIỄN","perma");
+    }
+    else{
+        status.innerHTML = "KEY KHÔNG ĐÚNG";
+    }
+}
+
+function openMenu(type,time){
+    document.getElementById("keyBox").style.display="none";
+    document.getElementById("menu").style.display="block";
+    document.getElementById("keyType").innerHTML = type;
+
+    if(time === "perma"){
+        document.getElementById("timer").innerHTML="∞ VĨNH VIỄN";
+        return;
+    }
+
+    timeLeft = time;
+    timerInterval = setInterval(()=>{
+        if(timeLeft <= 0){
+            clearInterval(timerInterval);
+            location.reload();
+            return;
+        }
+        let m = Math.floor(timeLeft/60);
+        let s = timeLeft%60;
+        document.getElementById("timer").innerHTML =
+            "Còn lại: "+m+"m "+s+"s";
+        timeLeft--;
+    },1000);
+}
+</script>
+
+</body>
+</html>
